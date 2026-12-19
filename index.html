@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matchy Mayhem — Reality is boring.</title>
+<meta name="description" content="Matchy Mayhem: one tiny 1930s rubber-hose matchstick vs. portals, Creeper explosions, baby dragons and fighter jets. New cartoon chaos every day.">
+<link rel="icon" href="assets/matchy-hero.jpg">
+<style>
+:root{--blue:#2997ff;--ink:#1d1d1f;--grey:#86868b;--bg:#000;--card:#161617}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;background:#000;color:#f5f5f7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(22,22,23,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+nav .in{max-width:1024px;margin:0 auto;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:13px}
+nav a{color:#f5f5f7;opacity:.85}
+nav a:hover{opacity:1;text-decoration:none}
+nav .logo{font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+nav .logo img{width:26px;height:26px;border-radius:50%}
+nav .links{display:flex;gap:34px}
+@media(max-width:640px){nav .links{gap:18px;font-size:12px}}
+section{padding:110px 22px;text-align:center;position:relative}
+.wrap{max-width:1024px;margin:0 auto}
+.eyebrow{color:#f56300;font-weight:600;font-size:17px;margin-bottom:8px}
+h1{font-size:clamp(48px,9vw,96px);font-weight:700;letter-spacing:-.02em;line-height:1.02}
+h2{font-size:clamp(36px,6vw,64px);font-weight:700;letter-spacing:-.015em;line-height:1.05}
+.sub{font-size:clamp(19px,3vw,28px);color:var(--grey);margin:18px auto 0;max-width:760px;line-height:1.35;font-weight:500}
+.cta{display:inline-flex;gap:28px;margin-top:26px;font-size:19px;flex-wrap:wrap;justify-content:center}
+.hero{padding-top:150px;background:radial-gradient(ellipse 90% 60% at 50% 0%,#0a2a4d 0%,#000 65%)}
+.hero img.big{width:min(520px,86vw);border-radius:50%;margin-top:56px;box-shadow:0 40px 120px rgba(41,151,255,.45);animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.grad{background:linear-gradient(90deg,#2997ff,#a259ff,#ff6482,#ff9f0a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.light{background:#f5f5f7;color:var(--ink)}
+.light .sub{color:#6e6e73}
+.banner img{width:100%;border-radius:24px;margin-top:50px;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.grid{display:grid;gap:18px;margin-top:56px;text-align:left}
+.eps{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.card{background:var(--card);border-radius:20px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1);display:block;color:#f5f5f7}
+.card:hover{transform:scale(1.03);text-decoration:none}
+.card img{width:100%;aspect-ratio:9/13;object-fit:cover;display:block}
+.card .t{padding:16px 18px 20px}
+.card h3{font-size:18px;line-height:1.25}
+.card p{color:var(--grey);font-size:14px;margin-top:6px;line-height:1.4}
+.card .watch{color:var(--blue);font-size:14px;margin-top:10px;display:block}
+.art{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.art figure{border-radius:20px;overflow:hidden;position:relative}
+.art img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.art figure:hover img{transform:scale(1.06)}
+.art figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.78));font-weight:600;font-size:17px;text-align:left}
+.worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:56px;text-align:left}
+.world{background:#fff;border-radius:20px;padding:30px 26px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.world .ico{font-size:40px}
+.world h3{font-size:22px;margin:14px 0 8px}
+.world p{color:#6e6e73;line-height:1.5;font-size:15px}
+.stats{display:flex;justify-content:center;gap:clamp(30px,8vw,90px);flex-wrap:wrap;margin-top:60px}
+.stat b{font-size:clamp(44px,7vw,72px);font-weight:700;display:block;letter-spacing:-.02em}
+.stat span{color:var(--grey);font-size:15px}
+.social{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-top:56px;text-align:left}
+.soc{background:var(--card);border-radius:20px;padding:28px 24px;color:#f5f5f7;display:block;transition:transform .35s}
+.soc:hover{transform:translateY(-5px);text-decoration:none}
+.soc .ico{font-size:34px}
+.soc h3{margin:12px 0 4px;font-size:19px}
+.soc p{color:var(--grey);font-size:14px}
+.soc .go{color:var(--blue);font-size:14px;margin-top:12px;display:block}
+footer{background:#f5f5f7;color:#6e6e73;font-size:13px;padding:44px 22px 60px;text-align:left}
+footer .wrap{border-top:1px solid #d2d2d7;padding-top:24px;line-height:1.7}
+.reveal{opacity:0;transform:translateY(44px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<nav><div class="in">
+<a class="logo" href="#"><img src="assets/matchy-hero.jpg" alt="Matchy">Matchy Mayhem</a>
+<div class="links"><a href="#episodes">Episodes</a><a href="#art">Art</a><a href="#worlds">Worlds</a><a href="#follow">Follow</a></div>
+</div></nav>
+
+<section class="hero">
+<div class="wrap">
+<p class="eyebrow reveal">Meet Matchy</p>
+<h1 class="reveal">Reality is boring.<br><span class="grad">Let's burn it down.</span></h1>
+<p class="sub reveal">One tiny 1930s rubber-hose matchstick vs. portals, Creeper explosions, baby dragons and fighter jets. New chaos every single day.</p>
+<div class="cta reveal"><a href="#episodes">Watch the chaos &gt;</a><a href="https://www.youtube.com/@TheWachyWorld">YouTube channel &gt;</a></div>
+<img class="big reveal" src="assets/matchy-hero.jpg" alt="Matchy — a glossy red matchstick head with a tilted black bowler hat on blue sunburst rays">
+</div>
+</section>
+
+<section class="light banner">
+<div class="wrap">
+<h2 class="reveal">Small match.<br>Absurdly big fire.</h2>
+<p class="sub reveal">He has a wooden body, white gloves, zero survival instincts — and somehow he keeps falling into the wrong universe.</p>
+<img class="reveal" src="assets/banner.jpg" alt="Matchy Mayhem banner">
+</div>
+</section>
+
+<section id="episodes">
+<div class="wrap">
+<p class="eyebrow reveal">Episodes</p>
+<h2 class="reveal">Every day, a new disaster.</h2>
+<p class="sub reveal">Sixty seconds. One matchstick. Infinite bad decisions.</p>
+<div class="grid eps">
+<a class="card reveal" href="https://youtube.com/shorts/lr_bSg0cBZ8"><img src="assets/ep-robot-hand.jpg" alt="It followed him home"><div class="t"><h3>A Giant Robot Hand Followed Matchy Home!</h3><p>He opened a portal. Something followed him back.</p><span class="watch">Watch &gt;</span></div></a>
+<a class="card reveal" href="https://youtube.com/shorts/C5EhUqGcrjU"><img src="assets/ep-cls.jpg" alt="Matchy's new ride"><div class="t"><h3>Matchy Got a CLS 63?!</h3><p>Then an F-22 almost stole his hat.</p><span class="watch">Watch &gt;</span></div></a>
+<a class="card reveal" href="https://youtube.com/shorts/QqHhwisbsPI"><img src="assets/ep-minecraft.jpg" alt="It blew up"><div class="t"><h3>Matchy Fell Into MINECRAFT!</h3><p>He tried to shake hands with a Creeper. It blew up.</p><span class="watch">Watch &gt;</span></div></a>
+<a class="card reveal" href="https://youtube.com/shorts/MBnZMQfLyMs"><img src="assets/ep-dragon.jpg" alt="It hatched"><div class="t"><h3>The Egg HATCHED!</h3><p>Matchy is a dad now. Zero parenting skills.</p><span class="watch">Watch &gt;</span></div></a>
+<a class="card reveal" href="https://youtube.com/shorts/HgkADh2mo0k"><img src="assets/ep-multiverse.jpg" alt="The multiverse is broken"><div class="t"><h3>Matchy Fell Into the WRONG Universe</h3><p>Cyberpunk, Vice City, a wizard castle… then something grabbed him.</p><span class="watch">Watch &gt;</span></div></a>
+</div>
+</div>
+</section>
+
+<section class="light" id="art">
+<div class="wrap">
+<p class="eyebrow reveal">Art</p>
+<h2 class="reveal">He ruined art history.</h2>
+<p class="sub reveal">Mona Lisa. The Scream. The Great Wave. No masterpiece is safe.</p>
+<div class="grid art">
+<figure class="reveal"><img src="assets/art-mona-lisa.jpg" alt="Matchy Lisa"><figcaption>Matchy Lisa</figcaption></figure>
+<figure class="reveal"><img src="assets/art-starry-night.jpg" alt="Matchy under a starry night"><figcaption>Matchy Under a Starry Night</figcaption></figure>
+<figure class="reveal"><img src="assets/art-the-scream.jpg" alt="The Scream, but it's Matchy"><figcaption>The Scream, But It's Matchy</figcaption></figure>
+<figure class="reveal"><img src="assets/art-great-wave.jpg" alt="Matchy surfs the Great Wave"><figcaption>Matchy Surfs the Great Wave</figcaption></figure>
+<figure class="reveal"><img src="assets/art-f22-pilot.jpg" alt="Matchy F-22 pilot"><figcaption>Matchy-1, Cleared for Takeoff</figcaption></figure>
+<figure class="reveal"><img src="assets/art-persian-carpet.jpg" alt="Matchy on a Persian carpet"><figcaption>Small Flame. Big Fire.</figcaption></figure>
+</div>
+<div class="cta reveal"><a href="https://www.pinterest.com/matchymayhem/">More art on Pinterest &gt;</a></div>
+</div>
+</section>
+
+<section class="light" id="worlds" style="background:#fff">
+<div class="wrap">
+<p class="eyebrow reveal">Worlds</p>
+<h2 class="reveal">No universe is safe.</h2>
+<div class="worlds">
+<div class="world reveal"><div class="ico">🌀</div><h3>The Multiverse</h3><p>Portals open in his kitchen. He jumps in first and asks questions never.</p></div>
+<div class="world reveal"><div class="ico">⛏️</div><h3>Blocky Worlds</h3><p>He punched a tree, hugged a Creeper, and came home with a dragon egg.</p></div>
+<div class="world reveal"><div class="ico">🐲</div><h3>Baby Dragon</h3><p>One tiny matchstick raising a fire-breathing baby. What could go wrong?</p></div>
+<div class="world reveal"><div class="ico">✈️</div><h3>Fighter Jets &amp; Cars</h3><p>A CLS 63 in the snow, an F-22 overhead, and a hat hanging on for dear life.</p></div>
+</div>
+</div>
+</section>
+
+<section id="follow">
+<div class="wrap">
+<p class="eyebrow reveal">Follow the fire</p>
+<h2 class="reveal">New chaos.<br>Every. Single. Day.</h2>
+<div class="stats reveal">
+<div class="stat"><b>30</b><span>days of daily Shorts</span></div>
+<div class="stat"><b>5</b><span>platforms, one matchstick</span></div>
+<div class="stat"><b>∞</b><span>universes left to ruin</span></div>
+</div>
+<div class="social">
+<a class="soc reveal" href="https://www.youtube.com/@TheWachyWorld"><div class="ico">▶️</div><h3>YouTube</h3><p>@TheWachyWorld — Matchy Mayhem</p><span class="go">Subscribe &gt;</span></a>
+<a class="soc reveal" href="https://www.instagram.com/matchyhere"><div class="ico">📸</div><h3>Instagram</h3><p>@matchyhere — Reels &amp; art</p><span class="go">Follow &gt;</span></a>
+<a class="soc reveal" href="https://www.tiktok.com/@matchyhere"><div class="ico">🎵</div><h3>TikTok</h3><p>@matchyhere — daily chaos</p><span class="go">Follow &gt;</span></a>
+<a class="soc reveal" href="https://www.pinterest.com/matchymayhem/"><div class="ico">📌</div><h3>Pinterest</h3><p>@matchymayhem — posters &amp; paintings</p><span class="go">Save &gt;</span></a>
+<a class="soc reveal" href="https://www.facebook.com/profile.php?id=61597601258367"><div class="ico">📘</div><h3>Facebook</h3><p>Matchy Mayhem — Reels daily</p><span class="go">Follow &gt;</span></a>
+</div>
+</div>
+</section>
+
+<footer><div class="wrap">
+<p><strong>Matchy Mayhem</strong> — Reality is boring. Let's make something unforgettable. 🔥🎩</p>
+<p>Matchy is an original 1930s rubber-hose cartoon matchstick. Episodes may contain portals, explosions, dragons, fighter jets and extremely poor decision-making. No matchsticks were harmed. Several universes were.</p>
+<p>© 2026 Matchy Mayhem. All wrong universes reserved.</p>
+</div></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+addEventListener('scroll',()=>{const y=scrollY;const h=document.querySelector('.hero img.big');if(h&&y<900)h.style.translate='0 '+(y*.08)+'px'},{passive:true});
+</script>
+</body>
+</html>
