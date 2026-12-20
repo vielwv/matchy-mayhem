@@ -37,3 +37,8 @@ When a domain is bought:
 - Facebook: Matchy Mayhem page
 
 © 2026 Matchy Mayhem. All wrong universes reserved.
+
+![Matchy](assets/matchy-hero.jpg)
+![Daily Shorts](https://img.shields.io/badge/Shorts-daily-orange) ![Cards](https://img.shields.io/badge/Trading%20Cards-collect%20them%20all-red) ![Chaos](https://img.shields.io/badge/Chaos-100%25-yellow)
+## 🃏 Trading Cards · 🔥 Flame cursor · ✨ Click sparks · 📈 Daily chaos counter
+YouTube https://www.youtube.com/@TheWachyWorld · Instagram https://instagram.com/matchyhere · TikTok https://tiktok.com/@matchyhere · Pinterest https://pinterest.com/matchymayhem · Facebook https://facebook.com/matchyhere

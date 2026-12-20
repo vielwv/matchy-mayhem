@@ -92,7 +92,7 @@ footer .wrap{border-top:1px solid #d2d2d7;padding-top:24px;line-height:1.7}
 <body>
 <nav><div class="in">
 <a class="logo" href="#"><img src="assets/matchy-hero.jpg" alt="Matchy">Matchy Mayhem</a>
-<div class="links"><a href="#episodes">Episodes</a><a href="#art">Art</a><a href="#music">Music</a><a href="#worlds">Worlds</a><a href="#follow">Follow</a></div>
+<div class="links"><a href="#episodes">Episodes</a><a href="#art">Art</a><a href="#cards">Cards</a><a href="#music">Music</a><a href="#worlds">Worlds</a><a href="#follow">Follow</a></div>
 </div></nav>
 
 <section class="hero">
@@ -148,6 +148,21 @@ footer .wrap{border-top:1px solid #d2d2d7;padding-top:24px;line-height:1.7}
 </div>
 </section>
 
+
+<section id="cards"><div class="wrap">
+<p class="eyebrow reveal">Trading Cards</p><h2 class="reveal">Collect the chaos. 🃏</h2>
+<p class="sub reveal">Pokemon-style Matchy cards. Which one is rarest? Click anywhere for sparks. Chaos today: <b id="chaos">0</b> 🔥</p>
+<div class="grid art">
+<figure class="reveal"><img src="assets/card-red-button.jpg"><figcaption>Red Button Matchy</figcaption></figure>
+<figure class="reveal"><img src="assets/card-neon-drift.jpg"><figcaption>Neon Drift Matchy</figcaption></figure>
+<figure class="reveal"><img src="assets/card-origin.jpg"><figcaption>Origin Spark</figcaption></figure>
+<figure class="reveal"><img src="assets/card-samurai.jpg"><figcaption>Samurai Matchy</figcaption></figure>
+<figure class="reveal"><img src="assets/card-haunted.jpg"><figcaption>Haunted Matchy</figcaption></figure>
+<figure class="reveal"><img src="assets/card-future.jpg"><figcaption>Matchy 3000</figcaption></figure>
+<figure class="reveal"><img src="assets/card-deep.jpg"><figcaption>Deep Flame</figcaption></figure>
+<figure class="reveal"><img src="assets/card-wanted.jpg"><figcaption>WANTED: Matchy</figcaption></figure>
+</div><div class="cta reveal"><a href="https://www.pinterest.com/matchymayhem/matchy-trading-cards/">All cards on Pinterest &gt;</a></div>
+</div></section>
 <section class="light" id="worlds" style="background:#fff">
 <div class="wrap">
 <p class="eyebrow reveal">Worlds</p>
@@ -201,6 +216,12 @@ footer .wrap{border-top:1px solid #d2d2d7;padding-top:24px;line-height:1.7}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 document.querySelectorAll('[data-release]').forEach(c=>{if(Date.now()<Date.parse(c.dataset.release)){const w=c.querySelector('.watch');if(w)w.textContent=c.dataset.label;}});
+
+// flame cursor + click sparks + daily chaos counter
+let chaos=+localStorage.getItem('chaos'+new Date().toDateString())||0;
+const ce=document.getElementById('chaos'); if(ce)ce.textContent=chaos;
+addEventListener('pointermove',e=>{const f=document.createElement('div');f.textContent='🔥';f.style.cssText=`position:fixed;left:${e.clientX}px;top:${e.clientY}px;pointer-events:none;z-index:999;transition:.6s;opacity:.9`;document.body.append(f);requestAnimationFrame(()=>{f.style.transform='translateY(-30px) scale(.3)';f.style.opacity=0});setTimeout(()=>f.remove(),650)});
+addEventListener('click',e=>{chaos++;localStorage.setItem('chaos'+new Date().toDateString(),chaos);if(ce)ce.textContent=chaos;for(let i=0;i<14;i++){const s=document.createElement('div');s.textContent='✨';s.style.cssText=`position:fixed;left:${e.clientX}px;top:${e.clientY}px;pointer-events:none;z-index:999;transition:.7s`;document.body.append(s);requestAnimationFrame(()=>s.style.transform=`translate(${(Math.random()-.5)*180}px,${(Math.random()-.5)*180}px) scale(0)`);setTimeout(()=>s.remove(),750)}});
 addEventListener('scroll',()=>{const y=scrollY;const h=document.querySelector('.hero img.big');if(h&&y<900)h.style.translate='0 '+(y*.08)+'px'},{passive:true});
 </script>
 </body>
